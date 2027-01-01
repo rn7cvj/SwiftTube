@@ -9,6 +9,7 @@ import SwiftUI
 
 struct RecommendationListView: View {
     let viewModel: RecommendationListViewModel
+    var cardCornerRadius: CGFloat = 32
 
     var body: some View {
         switch viewModel.state {
@@ -40,8 +41,12 @@ struct RecommendationListView: View {
                 if case .loaded(let videos, let nextCursor) = viewModel.state {
                     ForEach(videos) { video in
                         Section {
-                            VideoPreviewView(video: video)
-                                .listRowInsets(.all, 16)
+                            STCard(cornerRadius: cardCornerRadius) {
+                                VideoPreviewView(video: video)
+                            }
+                                .listRowInsets(.all, 0)
+                                .listRowBackground(Color.clear)
+                                .listRowSeparator(.hidden)
                                 .task(id: video.id == videos.last?.id ? nextCursor : nil) {
                                     guard video.id == videos.last?.id,
                                         let nextCursor
