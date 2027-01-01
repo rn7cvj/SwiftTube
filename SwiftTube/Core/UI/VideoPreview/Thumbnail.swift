@@ -33,7 +33,7 @@ struct VideoThumbnail: View {
                     placeholder
                 }
             }
-            .clipShape(.rect(corners: .concentric(minimum: .fixed(8))))
+            .clipShape(.rect(corners: .concentric(minimum: .fixed(8)), isUniform: true))
             .accessibilityHidden(true)
     }
 
