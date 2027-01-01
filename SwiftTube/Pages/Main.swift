@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct MainPage: View {
+    var cardCornerRadius: CGFloat = 32
 
     @State var recommendationListViewModel: RecommendationListViewModel =
         RecommendationListViewModel(videosRecommendation: VideosRecommendationMock())
@@ -15,7 +16,8 @@ struct MainPage: View {
     var body: some View {
         NavigationStack {
             RecommendationListView(
-                viewModel: recommendationListViewModel
+                viewModel: recommendationListViewModel,
+                cardCornerRadius: cardCornerRadius
             )
             .task {
 
