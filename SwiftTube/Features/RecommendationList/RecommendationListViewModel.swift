@@ -28,46 +28,42 @@ class RecommendationListViewModel {
     @Init(.internal)
     private let videosRecommendation: any VideosRecommendation
 
-    func reload() async {
-        state = .loading
-        await loadNextPage()
-    }
+    @Init(.ignore)
+    private var isLoadingPage = false
 
-    func loadNextPage() async {
-        switch state {
-        case .loading:
-            await loadFirstPage()
-            break
-        case .loaded(let videos, let nextCursor):
-            guard nextCursor != nil else {
-                break
-            }
-
-            do {
-                let page = try await videosRecommendation.loadPage(
-                    cursor: nextCursor
-                )
-                state = .loaded(
-                    videos: videos + page.items,
-                    nextCursor: page.nextCursor
-                )
-            } catch {
-                state = .error(message: error.localizedDescription)
-            }
-
-            break
-        case .error:
-            break
+    func reload(forceRefresh: Bool = false, silentRefresh: Bool = false) async {
+        if case .loaded = state, !forceRefresh {
+            return
         }
-    }
-}
 
-extension RecommendationListViewModel {
-    private func loadFirstPage() async {
+        guard !isLoadingPage else { return }
+        if !silentRefresh {
+            state = .loading
+        }
+
+        await loadPage(cursor: nil, videos: [])
+    }
+
+    func loadNextPage(cursor: String) async {
+        guard !isLoadingPage,
+              case .loaded(let videos, let nextCursor) = state,
+              nextCursor == cursor else { return }
+
+        await loadPage(cursor: cursor, videos: videos)
+    }
+
+    private func loadPage(cursor: String?, videos: [Video]) async {
+        isLoadingPage = true
+        defer { isLoadingPage = false }
+
         do {
-            let page = try await videosRecommendation.loadPage(cursor: nil)
-            state = .loaded(videos: page.items, nextCursor: page.nextCursor)
+            let page = try await videosRecommendation.loadPage(cursor: cursor)
+            state = .loaded(
+                videos: videos + page.items,
+                nextCursor: page.nextCursor
+            )
         } catch {
+            guard !Task.isCancelled else { return }
             state = .error(message: error.localizedDescription)
         }
     }

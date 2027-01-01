@@ -17,12 +17,17 @@ struct MainPage: View {
             RecommendationListView(
                 viewModel: recommendationListViewModel
             )
+            .task {
+
+                await recommendationListViewModel.reload()
+            }
             .refreshable {
                 Task {
-                    await recommendationListViewModel.reload()
+                    await recommendationListViewModel.reload(forceRefresh: true)
                 }
             }
             .navigationTitle("Главная")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Поиск", systemImage: "magnifyingglass") {

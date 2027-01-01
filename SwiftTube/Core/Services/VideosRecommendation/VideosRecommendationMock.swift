@@ -11,7 +11,17 @@ struct VideosRecommendationMock: VideosRecommendation {
 
     let pages: [[Video]]
 
-    init(pages: [[Video]] = Array(repeating: Array(repeating: Video(), count: 10), count: 3)) {
+    init(pages: [[Video]] = (0..<3).map { page in
+        (0..<10).map { index in
+            Video(
+                id: "mock-\(page)-\(index)",
+                title: nil,
+                thumbnail: nil,
+                channel: (name: nil, avatar: nil),
+                meta: (viewsCount: nil, publishedTime: nil, duration: nil)
+            )
+        }
+    }) {
         self.pages = pages
     }
 

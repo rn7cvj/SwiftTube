@@ -8,9 +8,15 @@
 import SwiftUI
 
 struct VideoPreviewView: View {
+    let video: Video
 
     var body: some View {
-        Group {}
+        VStack(alignment: .leading) {
+            VideoThumbnail(imageURL: video.thumbnail)
+            if let title = video.title {
+                Text(title)
+            }
+        }
     }
-
 }
+
