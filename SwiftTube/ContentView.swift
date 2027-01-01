@@ -10,7 +10,7 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         TabView {
-            Tab("Главная", systemImage: "house.fill") {
+            Tab("Главная", image: "Home") {
                 MainPage()
             }
             Tab("Shorts", systemImage: "play.square.fill") {
@@ -19,8 +19,8 @@ struct ContentView: View {
             Tab("Подписки", systemImage: "rectangle.stack.fill") {
                 SubscriptionsPage()
             }
-            Tab("Поиск", systemImage: "magnifyingglass") {
-                SearchPage()
+            Tab("Профиль", systemImage: "person.crop.circle.fill") {
+                ProfilePage()
             }
         }
     }

@@ -1,14 +1,35 @@
+//
+//  Main.swift
+//  SwiftTube
+//
+//  Created by Всеволод Пантелеев on 01.01.2027.
+//
+
 import SwiftUI
 
 struct MainPage: View {
+
+    @State var recommendationListViewModel: RecommendationListViewModel =
+        RecommendationListViewModel(videosRecommendation: VideosRecommendationMock())
+
     var body: some View {
         NavigationStack {
-            ContentUnavailableView(
-                "Рекомендации",
-                systemImage: "house.fill",
-                description: Text("Здесь появятся видео для вас.")
+            RecommendationListView(
+                viewModel: recommendationListViewModel
             )
+            .refreshable {
+                Task {
+                    await recommendationListViewModel.reload()
+                }
+            }
             .navigationTitle("Главная")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Поиск", systemImage: "magnifyingglass") {
+
+                    }
+                }
+            }
         }
     }
 }

@@ -10,6 +10,15 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/gohanlon/swift-memberwise-init-macro",
+      "version": {
+        "up-to-next-major-version": "1.0.0",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "SwiftTube", "target-membership": [ "SwiftTube" ] },
     {
@@ -30,6 +39,13 @@
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "swift-memberwise-init-macro",
+          "product-name": "MemberwiseInit",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
