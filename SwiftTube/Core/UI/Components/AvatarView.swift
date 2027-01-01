@@ -1,20 +1,20 @@
 //
-//  Thumbnail.swift
+//  AvatarView.swift
 //  SwiftTube
 //
-//  Created by Всеволод Пантелеев on 01.01.2027.
+//  Created by Всеволод Пантелеев on 02.01.2027.
 //
 
 import SwiftUI
 
-struct VideoThumbnail: View {
+struct AvatarView: View {
     let imageURL: URL?
-    var aspectRatio: CGFloat = 16.0 / 9.0
+    var size: CGFloat = 38
 
     var body: some View {
         Rectangle()
             .fill(.quaternary)
-            .aspectRatio(aspectRatio, contentMode: .fit)
+            .frame(width: size, height: size)
             .overlay {
                 if let imageURL {
                     AsyncImage(url: imageURL) { phase in
@@ -33,18 +33,18 @@ struct VideoThumbnail: View {
                     placeholder
                 }
             }
-            .clipShape(.rect(corners: .concentric(minimum: .fixed(8))))
+            .clipShape(Circle())
             .accessibilityHidden(true)
     }
 
     private var placeholder: some View {
-        Image(systemName: "photo")
+        Image(systemName: "person.crop.circle.fill")
             .font(.largeTitle)
             .foregroundStyle(.secondary)
     }
 }
 
 #Preview {
-    VideoThumbnail(imageURL: nil)
+    AvatarView(imageURL: nil, size: 48)
         .padding()
 }

@@ -27,7 +27,6 @@ struct MainPage: View {
                 }
             }
             .navigationTitle("Главная")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Поиск", systemImage: "magnifyingglass") {

@@ -40,21 +40,49 @@ struct RecommendationListView: View {
                 if case .loaded(let videos, let nextCursor) = viewModel.state {
                     ForEach(videos) { video in
                         Section {
-                            VideoPreviewView(video: video)
-                                .listRowInsets(.all, 16)
-                                .task(id: video.id == videos.last?.id ? nextCursor : nil) {
-                                    guard video.id == videos.last?.id,
-                                        let nextCursor
-                                    else { return }
-                                    await viewModel.loadNextPage(cursor: nextCursor)
-                                }
+                            VideoPreviewView(video: video, action: { _ in })
                         }
+                        .listRowInsets(.all, 16)
+                        .loadNextPage(
+                            viewModel: viewModel,
+                            isLastVideo: video.id == videos.last?.id,
+                            nextCursor: nextCursor
+                        )
                     }
                 }
             }
             .listStyle(.insetGrouped)
             .listSectionSpacing(16)
-            .contentMargins(.horizontal, 0, for: .scrollContent)
         }
+    }
+}
+
+private extension View {
+    func loadNextPage(
+        viewModel: RecommendationListViewModel,
+        isLastVideo: Bool,
+        nextCursor: String?
+    ) -> some View {
+        modifier(
+            LoadNextPageModifier(
+                viewModel: viewModel,
+                isLastVideo: isLastVideo,
+                nextCursor: nextCursor
+            )
+        )
+    }
+}
+
+private struct LoadNextPageModifier: ViewModifier {
+    let viewModel: RecommendationListViewModel
+    let isLastVideo: Bool
+    let nextCursor: String?
+
+    func body(content: Content) -> some View {
+        content
+            .task(id: isLastVideo ? nextCursor : nil) {
+                guard isLastVideo, let nextCursor else { return }
+                await viewModel.loadNextPage(cursor: nextCursor)
+            }
     }
 }
